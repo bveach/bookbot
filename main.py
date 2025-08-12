@@ -1,19 +1,18 @@
-def get_book_text(path_to_file):
-    with open(path_to_file) as f:
-        file_contents = f.read()
-    f.close()
-
-    
-    word_count = []
-    word_count = file_contents.split()
-    count = 0
-    for word in word_count:
-        count += 1
-
-    print(count, "words found in the document")
-
 def main():
-    get_book_text("books/frankenstein.txt")
+    path_to_book = "books/frankenstein.txt"
+    book_text = get_book_text(path_to_book)
+    word_count = get_word_count(book_text)
+
+    print(word_count, "wotd found in the document")
+
+
+def get_book_text(path):
+    with open(path) as f:
+        return f.read()
+
+def get_word_count(text):
+    text_list = text.split()
+    return len(text_list)
 
 
 main()

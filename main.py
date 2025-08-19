@@ -1,9 +1,15 @@
+import sys
 from stats import get_word_count
 from stats import get_char_count
 from stats import dict_sort
 
 def main():
-    path_to_book = "books/frankenstein.txt"
+
+    if len(sys.argv) != 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+    path_to_book = sys.argv[1]
+    #path_to_book = "books/frankenstein.txt"
     book_text = get_book_text(path_to_book)
     word_count = get_word_count(book_text)
 
